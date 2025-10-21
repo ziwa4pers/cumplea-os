@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ábreme 💌</title>
+    <meta name="description" content="Tarjeta interactiva para compartir por WhatsApp." />
+
+    <!-- Vista previa para WhatsApp / redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Toca para abrir tu sorpresa 💌" />
+    <meta property="og:description" content="Feliz cumpleaños, Amor." />
+    <meta property="og:url" content="https://tu-enlace-publico.com/" />
+    <meta property="og:image" content="https://i.ibb.co/5XHCzY9n/rojo.jpg" />
+    <meta name="theme-color" content="#7a0a16" />
+
+    <!-- Preload de tus fotos (imgbb enlaces directos) -->
+    <link rel="preload" as="image" href="https://i.ibb.co/5XHCzY9n/rojo.jpg">
+    <link rel="preload" as="image" href="https://i.ibb.co/KMq0Dyc/blanco.jpg">
+
+    <style>
+        :root {
+            /* Paleta */
+            --ink: #f6f7fb;
+            /* texto claro */
+            --bg: #0b0b10;
+            /* fondo sitio oscuro */
+
+            /* Cubierta roja */
+            --cover1: #d90429;
+            /* rojo vivo */
+            --cover2: #7a0a16;
+            /* vino oscuro */
+            --foil: #ffd1dc55;
+            /* foil nacarado */
+
+            /* Interior rojo elegante (no blanco) */
+            --in1: #b60f1a;
+            /* rojo profundo elegante */
+            --in2: #7a0a16;
+            /* vino oscuro */
+
+            --panel: #ffffff14;
+            --panel-b: #ffffff29;
+            --shadow: #000000aa;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+            background:
+                radial-gradient(1200px 500px at 70% -10%, #111827, transparent),
+                radial-gradient(900px 480px at -10% 10%, #0f172a, transparent),
+                linear-gradient(180deg, #0a0a0d, var(--bg));
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            padding: 22px;
+            overflow-x: hidden;
+        }
+
+        .wrap {
+            width: min(900px, 96vw);
+            perspective: 1600px
+        }
+
+        /* Tarjeta tipo libro */
+        .card {
+            position: relative;
+            height: min(70vh, 660px);
+            min-height: 560px;
+            border-radius: 26px;
+            box-shadow: 0 40px 80px var(--shadow), 0 2px 30px #0008;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .card.open {
+            transform: rotateY(-180deg);
+        }
+
+        /* Cubierta roja con foil */
+        .cover {
+            position: absolute;
+            inset: 0;
+            border-radius: 26px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            background:
+                radial-gradient(300px 200px at 20% 0%, var(--foil), transparent 70%),
+                radial-gradient(360px 200px at 90% 90%, #ffffff22, transparent 70%),
+                conic-gradient(from 210deg at 50% 50%, var(--cover2), var(--cover1) 30%, var(--cover2) 60%, var(--cover1));
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            border: 1px solid #ffffff22;
+            position: relative;
+        }
+
+        .foil-sheen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, #ffffff33 45%, transparent 60%);
+            mix-blend-mode: screen;
+            animation: sheen 3.4s infinite;
+            opacity: .55
+        }
+
+        @keyframes sheen {
+            0% {
+                transform: translateX(-100%)
+            }
+
+            100% {
+                transform: translateX(100%)
+            }
+        }
+
+        .cover-content {
+            text-align: center;
+            z-index: 1
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: #00000042;
+            backdrop-filter: blur(6px);
+            border: 1px solid #ffffff2a;
+            font-weight: 800;
+            letter-spacing: .4px;
+            box-shadow: inset 0 1px 0 #ffffff29
+        }
+
+        h1.title {
+            margin: 18px 0 10px;
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.05;
+            text-shadow: 0 2px 10px #000a;
+            letter-spacing: .3px
+        }
+
+        p.sub {
+            opacity: .95;
+            margin: 0 0 18px
+        }
+
+        .btn {
+            appearance: none;
+            border: none;
+            cursor: pointer;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-weight: 900;
+            letter-spacing: .6px;
+            color: #0f1020;
+            background: #f9fafb;
+            box-shadow: 0 10px 30px #0008;
+            transition: .2s transform, .2s filter
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05)
+        }
+
+        /* Interior rojo elegante */
+        .inside {
+            position: absolute;
+            inset: 0;
+            border-radius: 26px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            background:
+                radial-gradient(1200px 500px at 80% -10%, rgba(255, 120, 120, .25), transparent 60%),
+                radial-gradient(900px 500px at -10% 10%, rgba(255, 90, 90, .2), transparent 60%),
+                linear-gradient(160deg, var(--in1), var(--in2) 85%);
+            border: 1px solid #ffffff1a;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 16px;
+            padding: clamp(18px, 3vw, 26px);
+        }
+
+        @media (max-width: 860px) {
+            .inside {
+                grid-template-columns: 1fr;
+                grid-auto-rows: auto
+            }
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--panel-b);
+            border-radius: 18px;
+            padding: clamp(14px, 2.4vw, 18px);
+            color: #fff;
+            box-shadow: 0 12px 30px #00000026
+        }
+
+        .panel h2 {
+            margin: 0 0 6px;
+            font-size: clamp(22px, 3.2vw, 28px)
+        }
+
+        .msg {
+            font-size: clamp(16px, 2.2vw, 18px)
+        }
+
+        .type {
+            font-family: 'Courier New', ui-monospace, monospace;
+            white-space: pre-wrap;
+            border-left: 4px solid #e2e8f0;
+            padding-left: 10px;
+            margin-top: 10px
+        }
+
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        .ph {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            border: 1px solid #e5e7eb33;
+            background: #111
+        }
+
+        .ph img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .6s cubic-bezier(.2, .8, .2, 1), filter .3s;
+        }
+
+        .ph:hover img {
+            transform: scale(1.03)
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3
+        }
+
+        /* Aparición escalonada para títulos */
+        .reveal {
+            opacity: 0;
+            transform: translateY(8px) scale(.98);
+            will-change: transform, opacity;
+        }
+
+        .card.open .reveal {
+            animation: rise .7s cubic-bezier(.2, .8, .2, 1) both;
+            animation-delay: var(--d, 0s);
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(.98)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        /* Respeta “reducir movimiento” */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                animation: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas class="confetti" id="confetti"></canvas>
+    <main class="wrap">
+        <section class="card" id="card" aria-live="polite">
+            <!-- Cubierta ROJA -->
+            <div class="cover">
+                <div class="foil-sheen" aria-hidden="true"></div>
+                <div class="cover-content">
+                    <span class="badge">Para <span id="nombre">Amor</span> 🎉</span>
+                    <h1 class="title">Tengo algo para ti</h1>
+                    <p class="sub">Toca el botón para abrir tu sorpresa</p>
+                    <button class="btn" id="openBtn">Ábreme 💌</button>
+                </div>
+            </div>
+
+            <!-- Interior ROJO ELEGANTE -->
+            <div class="inside">
+                <div class="panel">
+                    <h2>Feliz cumpleaños, Amor</h2>
+                    <p class="msg"><strong>Te quiero con todo mi corazón.</strong></p>
+                    <div class="type" id="typed"></div>
+
+                    <div class="photos">
+                        <figure class="ph">
+                            <img id="foto1" src="https://i.ibb.co/5XHCzY9n/rojo.jpg" loading="eager"
+                                referrerpolicy="no-referrer" alt="Nuestra foto 1">
+                        </figure>
+                        <figure class="ph">
+                            <img id="foto2" src="https://i.ibb.co/KMq0Dyc/blanco.jpg" loading="eager"
+                                referrerpolicy="no-referrer" alt="Nuestra foto 2">
+                        </figure>
+                    </div>
+
+                    <div class="footer">
+                        <!-- (Sin botón de compartir visible, como pediste) -->
+                    </div>
+                </div>
+
+                <div class="panel" style="display:grid; place-items:center; text-align:center">
+                    <div>
+                        <h2 class="reveal" style="--d:.05s; margin-bottom:6px">Hoy celebro tu vida ✨</h2>
+                        <h2 class="reveal" style="--d:.18s; margin-bottom:6px">Que todo lo que te propongas se haga
+                            realidad 💞</h2>
+                        <h2 class="reveal" style="--d:.31s; margin-bottom:6px">Mi vida ❤️</h2>
+                        <p class="msg">Que este año llegue con salud, alegrías y metas cumplidas. El resto, lo
+                            celebramos juntitos. 💫</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Personalización rápida
+            const datos = {
+                destinatario: "Amor",
+                mensajeSorpresa:
+                    "Feliz cumpleaños bby eres muy especial para mi, deseo contigo cada plan, cada viaje y cada risa. Gracias por existir. ❤️"
+            };
+
+            // Aplica destinatario
+            const setTxt = (id, value) => {
+                const el = document.getElementById(id);
+                if (el && value) el.textContent = value;
+            };
+            setTxt('nombre', datos.destinatario);
+
+            // Efecto máquina de escribir
+            const typed = document.getElementById('typed');
+            function typewrite(text) {
+                let i = 0; typed.textContent = '';
+                const speed = 26;
+                const timer = setInterval(() => {
+                    typed.textContent += text.charAt(i++);
+                    if (i > text.length) clearInterval(timer);
+                }, speed);
+            }
+
+            // Abrir tarjeta + confetti
+            const openBtn = document.getElementById('openBtn');
+            const card = document.getElementById('card');
+            openBtn.addEventListener('click', () => {
+                card.classList.add('open');
+                setTimeout(() => { boom(); typewrite(datos.mensajeSorpresa); }, 420);
+            });
+
+            // Confetti minimalista
+            const cvs = document.getElementById('confetti');
+            const ctx = cvs.getContext('2d');
+            function size() { cvs.width = innerWidth; cvs.height = innerHeight } size(); addEventListener('resize', size);
+            let pieces = [];
+            function boom() {
+                pieces = []; const COLORS = ['#22c55e', '#60a5fa', '#a78bfa', '#ef4444', '#f59e0b'];
+                for (let i = 0; i < 150; i++) {
+                    pieces.push({
+                        x: cvs.width / 2, y: cvs.height / 2, r: Math.random() * 6 + 4,
+                        vx: (Math.random() - .5) * 8, vy: (Math.random() - .8) * 10,
+                        c: COLORS[Math.floor(Math.random() * COLORS.length)], a: 1
+                    });
+                }
+                requestAnimationFrame(tick);
+                setTimeout(() => pieces = [], 2300);
+            }
+            function tick() {
+                ctx.clearRect(0, 0, cvs.width, cvs.height);
+                for (const p of pieces) {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.a -= 0.008;
+                    ctx.globalAlpha = Math.max(p.a, 0); ctx.fillStyle = p.c;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+                }
+                if (pieces.some(p => p.a > 0)) requestAnimationFrame(tick);
+            }
+
+            // Respeta usuarios con "reducir movimiento"
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) {
+                document.querySelector('.foil-sheen')?.remove();
+            }
+        });
+    </script>
+</body>
+
+</html>
